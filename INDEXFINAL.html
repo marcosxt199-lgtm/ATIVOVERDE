@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AtivoVerde - Transforme Resíduos em Lucro para o Agronegócio</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>♻️</text></svg>">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        /* Controla a rolagem suave para âncoras (ex: #quemsomos) */
+        html { scroll-behavior: smooth; }
+        
+        /* Esta é a lógica principal de navegação.
+          Todas as "páginas" (a home e as sub-páginas)
+          começam escondidas...
+        */
+        .page-section { display: none; }
+        /* ...e apenas a que tiver a classe "active" será mostrada. */
+        .page-section.active { display: block; }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+
+    <!-- 
+      ============================================
+      CABEÇALHO UNIFICADO
+      ============================================
+      Este cabeçalho contém os links de âncora corretos 
+      (ex: href="#impacto-ods") para rolar a página.
+    -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <!-- O Logo sempre reseta a visualização para a "home-page" -->
+            <a href="#" class="nav-link" data-page="home-page">
+                <img src="https://placehold.co/160x50/ffffff/166534?text=AtivoVerde" alt="Logo AtivoVerde" class="h-10 md:h-12">
+            </a>
+            <div class="hidden md:flex space-x-6 items-center">
+                <!-- Links de Âncora (scroll) -->
+                <a href="#quemsomos" class="text-gray-600 hover:text-green-600 transition duration-300">Quem Somos</a>
+                <a href="#solucao" class="text-gray-600 hover:text-green-600 transition duration-300">A Solução</a>
+                <a href="#paraquem" class="text-gray-600 hover:text-green-600 transition duration-300">Para Quem</a>
+                
+                <!-- Link de Âncora (scroll) para a seção da Aba 5 -->
+                <a href="#impacto-ods" class="text-gray-600 hover:text-green-600 transition duration-300">Nosso Impacto</a>
+                
+                <!-- Link de Âncora (scroll) -->
+                <a href="#contato" class="bg-green-600 text-white px-5 py-2 rounded-md hover:bg-green-700 transition duration-300 font-semibold">Agende uma Análise</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-gray-700">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        
+        <!-- Menu Mobile Atualizado -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 space-y-2">
+            <a href="#quemsomos" class="block text-gray-600 hover:text-green-600 nav-link-mobile">Quem Somos</a>
+            <a href="#solucao" class="block text-gray-600 hover:text-green-600 nav-link-mobile">A Solução</a>
+            <a href="#paraquem" class="block text-gray-600 hover:text-green-600 nav-link-mobile">Para Quem</a>
+            <a href="#impacto-ods" class="block text-gray-600 hover:text-green-600 nav-link-mobile">Nosso Impacto</a>
+            <a href="#contato" class="block bg-green-600 text-white text-center mt-2 px-4 py-2 rounded-md hover:bg-green-700 nav-link-mobile">Agende uma Análise</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 
+          ============================================
+          PÁGINA 1: HOME PAGE (Conteúdo das Abas 1 e 5)
+          ============================================
+          Esta DIV agrupa todas as seções de rolagem.
+          Ela é ativada pelo script (classe "active")
+        -->
+        <div id="home-page" class="page-section active">
+            
+            <!-- Seção Hero (Aba 1) -->
+            <section class="relative min-h-[70vh] md:min-h-[80vh] flex items-center bg-gray-800 text-white">
+                <div class="absolute inset-0">
+                    <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover opacity-30" alt="Campo agrícola">
+                </div>
+                <div class="container mx-auto px-6 relative z-10 text-center md:text-left">
+                    <div class="max-w-3xl">
+                        <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4">Seu resíduo é um ativo. Transforme-o em lucro comprovado.</h1>
+                        <p class="text-lg md:text-xl text-gray-200 mb-8">A AtivoVerde converte o passivo ambiental do seu agronegócio em receita, economia e terra mais saudável.</p>
+                        <a href="#solucao" class="bg-green-600 text-white px-8 py-4 rounded-md text-lg font-semibold hover:bg-green-700 transition duration-300">Conheça a Solução</a>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Seção Quem Somos (Aba 1) -->
+            <section id="quemsomos" class="py-20 bg-white">
+                <div class="container mx-auto px-6 md:flex items-center gap-12">
+                    <div class="md:w-1/2">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-4">Nossa Missão: Lucratividade e Sustentabilidade de Mãos Dadas</h2>
+                        <p class="text-gray-600 mb-4">A AtivoVerde nasceu da convicção de que o agronegócio pode ser ainda mais lucrativo e, ao mesmo tempo, um motor para a regeneração ambiental. Nossa equipe de agrônomos, engenheiros e especialistas em finanças desenvolveu uma solução completa para transformar o maior desafio do produtor rural — os resíduos — em sua maior oportunidade.</p>
+                        <p class="text-gray-600">Nós acreditamos que a sustentabilidade não é um custo, mas sim um investimento com retorno garantido. Geramos valor real, medido em reais, na sua última linha de resultado.</p>
+                    </div>
+                    <div class="md:w-1/2 mt-8 md:mt-0">
+                        <img src="https://placehold.co/600x400/e2e8f0/334155?text=Nossa+Equipe" class="rounded-lg shadow-lg">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção O Problema (Aba 1) -->
+            <section id="problema" class="py-20 bg-gray-50">
+                <div class="container mx-auto px-6 text-center">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">Seus resíduos custam mais do que você imagina.</h2>
+                    <p class="text-gray-600 max-w-3xl mx-auto mb-12">Palhada, bagaço, dejetos e restos de processamento não são apenas lixo. São um grande custo operacional, um passivo ambiental e um desperdício de nutrientes valiosos para sua terra.</p>
+                </div>
+            </section>
+
+            <!-- Seção Solução (Aba 1) -->
+            <section id="solucao" class="py-20 bg-white">
+                 <div class="container mx-auto px-6">
+                    <div class="text-center">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-4">Nossa Solução Completa em 3 Passos</h2>
+                        <p class="text-gray-600 max-w-3xl mx-auto mb-16">Um ciclo virtuoso que transforma seu problema em um motor de lucro para o seu negócio.</p>
+                    </div>
+                    <div class="space-y-16">
+                        <!-- Passo 1 a 3 -->
+                        <div class="md:flex items-center gap-12">
+                            <div class="md:w-1/2">
+                                <span class="text-green-600 font-bold">PASSO 1</span>
+                                <h3 class="text-3xl font-bold my-2">Transformamos Resíduo em Riqueza</h3>
+                                <p class="text-gray-600 mb-4">Instalamos em sua propriedade uma planta de bioprocessamento que converte seus resíduos em dois produtos de altíssimo valor:</p>
+                                <!-- Links que ativam as "páginas" JS -->
+                                <button class="nav-link font-semibold text-green-600 hover:text-green-800" data-page="produto-biofertilizante-page">1. Biofertilizante Orgânico &rarr;</button><br>
+                                <button class="nav-link font-semibold text-green-600 hover:text-green-800" data-page="produto-biogas-page">2. Biogás para Energia &rarr;</button>
+                            </div>
+                            <div class="md:w-1/2 mt-8 md:mt-0"><img src="https://placehold.co/600x400/e2e8f0/334155?text=Planta+de+Bioprocessamento" class="rounded-lg shadow-lg"></div>
+                        </div>
+                        <div class="md:flex items-center gap-12 flex-row-reverse">
+                            <div class="md:w-1/2">
+                                <span class="text-green-600 font-bold">PASSO 2</span>
+                                <h3 class="text-3xl font-bold my-2">Provamos o Lucro na Ponta do Lápis</h3>
+                                <p class="text-gray-600 mb-4">Você ganha acesso à nossa plataforma exclusiva, a "Contabilidade Verde", que monitora em tempo real seus ganhos e a saúde do seu negócio.</p>
+                                <!-- 
+                                  *** O PONTO DE INTEGRAÇÃO ***
+                                  Este é o link para o ARQUIVO 2 (dashboard.html)
+                                  Ele abre em nova aba (target="_blank")
+                                -->
+                                <a href="dashboard.html" target="_blank" class="mt-4 inline-block bg-green-600 text-white px-6 py-2 rounded-md hover:bg-green-700 transition duration-300 font-semibold">Ver Exemplo do Dashboard</a>
+                            </div>
+                            <div class="md:w-1/2 mt-8 md:mt-0"><img src="https://placehold.co/600x400/166534/ffffff?text=Dashboard+Contabilidade+Verde" class="rounded-lg shadow-lg"></div>
+                        </div>
+                        <div class="md:flex items-center gap-12">
+                            <div class="md:w-1/2">
+                                <span class="text-green-600 font-bold">PASSO 3</span>
+                                <h3 class="text-3xl font-bold my-2">Potencializamos Seus Ganhos</h3>
+                                <p class="text-gray-600 mb-4">Nossa consultoria estratégica usa os dados da plataforma para abrir novas portas e oportunidades para você: Crédito Rural mais barato, Valorização da Marca com relatórios ESG e acesso a novos mercados.</p>
+                            </div>
+                            <div class="md:w-1/2 mt-8 md:mt-0"><img src="https://placehold.co/600x400/e2e8f0/334155?text=Consultoria+Estratégica" class="rounded-lg shadow-lg"></div>
+                        </div>
+                    </div>
+                 </div>
+            </section>
+            
+            <!-- Seção Para Quem (Aba 1) -->
+            <section id="paraquem" class="py-20 bg-gray-50">
+                <div class="container mx-auto px-6 text-center">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">Para Quem é a Solução AtivoVerde?</h2>
+                    <p class="text-gray-600 max-w-3xl mx-auto mb-12">Nossa tecnologia se adapta a diversas realidades do agronegócio, gerando valor para diferentes tipos de produtores.</p>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <div class="bg-white p-6 rounded-lg shadow-md"><h3 class="text-xl font-semibold mb-2">Pecuaristas</h3></div>
+                         <div class="bg-white p-6 rounded-lg shadow-md"><h3 class="text-xl font-semibold mb-2">Cafeicultores</h3></div>
+                         <div class="bg-white p-6 rounded-lg shadow-md"><h3 class="text-xl font-semibold mb-2">Usinas de Cana</h3></div>
+                         <div class="bg-white p-6 rounded-lg shadow-md"><h3 class="text-xl font-semibold mb-2">Produtores de Grãos</h3></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 
+              ============================================
+              SEÇÃO DA ABA 5: IMPACTO ODS
+              ============================================
+              Este é o conteúdo da "Aba 5" que você enviou.
+              Ele foi inserido aqui como uma seção normal da 
+              página principal, com o ID "impacto-ods".
+            -->
+            <section id="impacto-ods" class="bg-blue-600 text-white py-20">
+                <div class="container mx-auto px-6 text-center">
+                    <h1 class="text-4xl md:text-5xl font-bold">Nosso Compromisso com um Futuro Sustentável</h1>
+                    <p class="text-lg md:text-xl mt-4 max-w-3xl mx-auto">
+                      A AtivoVerde está alinhada com os Objetivos de Desenvolvimento Sustentável (ODS) da ONU, gerando impacto positivo para o planeta e para a sociedade.
+                    </p>
+                </div>
+            </section>
+            
+            <section class="py-20 bg-white"> 
+                <div class="container mx-auto px-6">
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                        <!-- ODS Cards -->
+                        <div class="bg-gray-50 p-6 rounded-lg shadow-md text-center">
+                          <img src="ods 2.avif" class="w-32 h-32 mx-auto mb-4" alt="ODS 2">
+                          <h3 class="font-bold text-xl mb-2">ODS 2: Fome Zero e Agricultura Sustentável</h3>
+                          <p class="text-gray-600">Produzimos biofertilizantes que revitalizam o solo, aumentam a produtividade agrícola e garantem a segurança alimentar de forma sustentável.</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg shadow-md text-center">
+                          <img src="ods 7.avif" class="w-32 h-32 mx-auto mb-4" alt="ODS 7">
+                          <h3 class="font-bold text-xl mb-2">ODS 7: Energia Limpa e Acessível</h3>
+                          <p class="text-gray-600">Produzimos biogás renovável e limpo, reduzindo a dependência de combustíveis fósseis e promovendo energia sustentável.</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg shadow-md text-center">
+                          <img src="ods 9.webp" class="w-32 h-32 mx-auto mb-4" alt="ODS 9">
+                          <h3 class="font-bold text-xl mb-2">ODS 9: Indústria, Inovação e Infraestrutura</h3>
+                          <p class="text-gray-600">Levamos tecnologia ao campo, modernizando a infraestrutura rural e promovendo industrialização limpa e inovadora.</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg shadow-md text-center">
+                          <img src="ods 12.png" class="w-32 h-32 mx-auto mb-4" alt="ODS 12">
+                          <h3 class="font-bold text-xl mb-2">ODS 12: Consumo e Produção Responsáveis</h3>
+                          <p class="text-gray-600">Transformamos resíduos em recursos valiosos, fortalecendo a economia circular e o consumo consciente.</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg shadow-md text-center">
+                          <img src="ods 13.jpg" class="w-32 h-32 mx-auto mb-4" alt="ODS 13">
+                          <h3 class="font-bold text-xl mb-2">ODS 13: Ação Contra a Mudança Global do Clima</h3>
+                          <p class="text-gray-600">A geração de biogás reduz emissões de metano, contribuindo para o combate às mudanças climáticas.</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg shadow-md text-center">
+                          <img src="ods 15.jpg" class="w-32 h-32 mx-auto mb-4" alt="ODS 15">
+                          <h3 class="font-bold text-xl mb-2">ODS 15: Vida Terrestre</h3>
+                          <p class="text-gray-600">Com biofertilizantes, protegemos ecossistemas terrestres, combatendo a desertificação e a degradação da terra.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Fim da Seção da Aba 5 -->
+
+            <!-- Seção Contato (Aba 1) -->
+            <section id="contato" class="py-20 bg-green-800 text-white">
+                <div class="container mx-auto px-6 text-center">
+                    <h2 class="text-3xl font-bold mb-4">Chega de gastar com resíduos. Comece a lucrar com eles.</h2>
+                    <p class="max-w-2xl mx-auto mb-8">Vamos fazer uma análise de viabilidade sem compromisso para sua propriedade e mostrar, em números, o potencial de lucro que está sendo desperdiçado.</p>
+                    <a href="mailto:contato@ativoverde.com.br" class="bg-white text-green-800 px-10 py-4 rounded-md text-lg font-bold hover:bg-gray-200 transition duration-300">Quero Agendar Minha Análise</a>
+                </div>
+            </section>
+        </div>
+        <!-- Fim da DIV "home-page" -->
+
+
+        <!-- 
+          ============================================
+          PÁGINA 2: SUB-PÁGINA BIOFERTILIZANTE (Aba 2)
+          ============================================
+          Esta DIV fica escondida (display: none) até ser 
+          ativada pelo script (data-page="...").
+        -->
+        <div id="produto-biofertilizante-page" class="page-section">
+            <div class="container mx-auto px-6 pt-10">
+                <button class="nav-link bg-gray-200 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-300 transition" data-page="home-page">&larr; Voltar para a Home</button>
+            </div>
+            
+            <section class="bg-green-700 text-white py-20">
+                <div class="container mx-auto px-6 text-center">
+                    <h1 class="text-4xl md:text-5xl font-bold">Biofertilizante Orgânico</h1>
+                    <p class="text-lg md:text-xl mt-4 max-w-3xl mx-auto">Mais que nutrição, um investimento na saúde e lucratividade da sua terra.</p>
+                </div>
+            </section>
+            <section class="py-20">
+                <div class="container mx-auto px-6">
+                    <div class="md:flex items-center gap-12">
+                        <div class="md:w-1/2">
+                            <img src="https://images.unsplash.com/photo-1591787353995-5645a2e6b01b?q=80&w=1974&auto=format&fit=crop" class="rounded-lg shadow-lg w-full">
+                        </div>
+                        <div class="md:w-1/2 mt-8 md:mt-0">
+                            <h2 class="text-3xl font-bold mb-4">O que é o Biofertilizante AtivoVerde?</h2>
+                            <p class="text-gray-600 mb-4">É um adubo orgânico líquido de alta performance, produzido a partir do bioprocessamento controlado dos resíduos da sua própria fazenda. Rico em matéria orgânica, macro e micronutrientes essenciais, ele atua diretamente na revitalização do solo, aumentando sua capacidade produtiva de forma natural e sustentável.</p>
+                            <p class="text-gray-600">Diferente dos fertilizantes químicos, nosso produto melhora a estrutura física e biológica do solo, garantindo benefícios a longo prazo.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="py-20 bg-gray-50">
+                <div class="container mx-auto px-6">
+                    <h2 class="text-3xl font-bold text-center mb-12">Benefícios que Vão Além da Colheita</h2>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                            <div class="bg-green-100 text-green-600 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4"><svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v.01"></path></svg></div>
+                            <h3 class="font-bold text-xl mb-2">Redução de Custos</h3><p>Diminua em até 50% sua dependência de fertilizantes químicos.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                            <div class="bg-green-100 text-green-600 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4"><svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg></div>
+                            <h3 class="font-bold text-xl mb-2">Aumento de Produtividade</h3><p>Solo mais saudável e nutrido gera colheitas mais robustas e de maior qualidade.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                            <div class="bg-green-100 text-green-600 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4"><svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.871 4.871a2.25 2.25 0 013.182 0l4.04 4.04a.75.75 0 001.06 0l4.04-4.04a2.25 2.25 0 013.182 3.182l-4.04 4.04a.75.75 0 000 1.06l4.04 4.04a2.25 2.25 0 01-3.182 3.182l-4.04-4.04a.75.75 0 00-1.06 0l-4.04 4.04a2.25 2.25 0 01-3.182-3.182l4.04-4.04a.75.75 0 000-1.06l-4.04-4.04a2.25 2.25 0 010-3.182z"></path></svg></div>
+                            <h3 class="font-bold text-xl mb-2">Saúde do Solo</h3><p>Recupera a microfauna, melhora a aeração e a retenção de água.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                            <div class="bg-green-100 text-green-600 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4"><svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+                            <h3 class="font-bold text-xl mb-2">Sustentabilidade</h3><p>Reduz a pegada de carbono e elimina o passivo ambiental dos resíduos.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="py-20">
+                <div class="container mx-auto px-6">
+                    <h2 class="text-3xl font-bold text-center mb-12">Nosso Processo: Da Coleta ao Campo</h2>
+                     <div class="text-center">
+                         <img src="https://placehold.co/1200x300/e2e8f0/334155?text=Fluxograma%3A+Coleta+%E2%86%92+Processamento+%E2%86%92+Aplicação" class="rounded-lg shadow-lg w-full max-w-4xl mx-auto">
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 
+          ============================================
+          PÁGINA 3: SUB-PÁGINA BIOGÁS (Aba 3)
+          ============================================
+          Esta DIV também fica escondida (display: none)
+        -->
+        <div id="produto-biogas-page" class="page-section">
+            <div class="container mx-auto px-6 pt-10">
+                <button class="nav-link bg-gray-200 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-300 transition" data-page="home-page">&larr; Voltar para a Home</button>
+            </div>
+            
+            <section class="bg-gray-800 text-white py-20">
+                <div class="container mx-auto px-6 text-center">
+                    <h1 class="text-4xl md:text-5xl font-bold">Biogás para Energia</h1>
+                    <p class="text-lg md:text-xl mt-4 max-w-3xl mx-auto">Transforme resíduos em autonomia energética e reduza drasticamente seus custos operacionais.</p>
+                </div>
+            </section>
+            <section class="py-20">
+                <div class="container mx-auto px-6">
+                     <div class="md:flex items-center gap-12 flex-row-reverse">
+                        <div class="md:w-1/2">
+                            <img src="https://placehold.co/600x450/4d7c0f/ffffff?text=Biodigestor" class="rounded-lg shadow-lg w-full">
+                        </div>
+                        <div class="md:w-1/2 mt-8 md:mt-0">
+                            <h2 class="text-3xl font-bold mb-4">O que é o Biogás?</h2>
+                            <p class="text-gray-600 mb-4">O biogás é um combustível renovável gerado a partir da decomposição da matéria orgânica em um ambiente sem oxigênio, dentro de um equipamento chamado biodigestor. Nós instalamos e operamos essa tecnologia na sua fazenda, utilizando seus dejetos animais e resíduos vegetais para produzir energia limpa.</p>
+                            <p class="text-gray-600">Essa energia pode ser convertida em eletricidade para abastecer toda a sua operação, ou em energia térmica para aquecimento, tornando sua fazenda autossuficiente.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="py-20 bg-gray-50">
+                <div class="container mx-auto px-6">
+                    <h2 class="text-3xl font-bold text-center mb-12">Impacto Direto no seu Negócio</h2>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <div class="bg-white p-6 rounded-lg shadow-md text-center"><h3 class="font-bold text-xl mb-2">Autonomia Energética</h3><p>Reduza a dependência da rede elétrica e proteja-se contra a volatilidade dos preços.</p></div>
+                        <div class="bg-white p-6 rounded-lg shadow-md text-center"><h3 class="font-bold text-xl mb-2">Redução de Custos</h3><p>Diminua drasticamente sua conta de luz, um dos maiores custos fixos do agronegócio.</p></div>
+                        <div class="bg-white p-6 rounded-lg shadow-md text-center"><h3 class="font-bold text-xl mb-2">Nova Fonte de Receita</h3><p>Venda o excedente de energia gerada e crie um novo fluxo de caixa para o seu negócio.</p></div>
+                        <div class="bg-white p-6 rounded-lg shadow-md text-center"><h3 class="font-bold text-xl mb-2">Combustível Renovável</h3><p>O biogás pode ser purificado para biometano, substituindo o diesel em máquinas e veículos.</p></div>
+                    </div>
+                </div>
+            </section>
+            <section class="py-20">
+                <div class="container mx-auto px-6">
+                    <h2 class="text-3xl font-bold text-center mb-12">Tecnologia de Ponta a seu Serviço</h2>
+                     <div class="text-center">
+                         <img src="https://placehold.co/1200x400/e2e8f0/334155?text=Diagrama+do+Biodigestor+e+Gerador" class="rounded-lg shadow-lg w-full max-w-5xl mx-auto">
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- Fim das "Páginas" JS Ocultas -->
+
+    </main>
+    
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 AtivoVerde. Transformando resíduos em riqueza.</p>
+        </div>
+    </footer>
+
+    <!-- 
+      ==========================================================
+      SCRIPT DE NAVEGAÇÃO PRINCIPAL (O Cérebro do Site)
+      ==========================================================
+      Este script controla TUDO:
+      1. O menu mobile.
+      2. Os links de âncora (scroll) (ex: #quemsomos, #impacto-ods).
+      3. Os links de "página" JS (ex: data-page="produto-biogas-page").
+    -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const pageSections = document.querySelectorAll('.page-section');
+            
+            // O seletor pega TODOS os links que precisam de uma ação JS
+            const navLinks = document.querySelectorAll('.nav-link, a[href^="#"]');
+            const mobileNavLinks = document.querySelectorAll('.nav-link-mobile');
+
+            // Controla o menu mobile
+            mobileMenuButton.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+            
+            // Função principal para mostrar a página correta
+            function showPage(pageId) {
+                // Caso 1: É um link de âncora (ex: "#quemsomos" ou "#impacto-ods")
+                if(pageId.startsWith('#')) {
+                    const targetId = pageId.substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        // 1. Garante que a "home-page" (que contém as âncoras) esteja visível
+                        pageSections.forEach(s => s.id === 'home-page' ? s.classList.add('active') : s.classList.remove('active'));
+                        
+                        // 2. Rola suavemente até a âncora
+                        // O setTimeout(0) garante que a seção 'home-page' se torne 'active' *antes* da tentativa de scroll
+                        setTimeout(() => targetElement.scrollIntoView({ behavior: 'smooth' }), 0);
+                    }
+                    return;
+                }
+                
+                // Caso 2: É um link de página JS (ex: "produto-biofertilizante-page")
+                pageSections.forEach(section => section.classList.remove('active'));
+                const activePage = document.getElementById(pageId);
+                
+                if (activePage) {
+                    activePage.classList.add('active');
+                    // Rola para o topo da nova "página"
+                    window.scrollTo(0, 0);
+                }
+            }
+
+            // Adiciona o listener para todos os links de navegação
+            navLinks.forEach(link => {
+                link.addEventListener('click', (event) => {
+                    let pageId = link.getAttribute('data-page');
+                    const href = link.getAttribute('href');
+                    
+                    if (href && href.startsWith('#')) {
+                        // É um link de âncora
+                        event.preventDefault();
+                        showPage(href);
+                    } else if (pageId) {
+                        // É um link de página JS
+                        event.preventDefault();
+                        showPage(pageId);
+                    }
+                    // Se não for nenhum dos dois (ex: link externo para dashboard.html), o navegador segue o comportamento padrão
+                });
+            });
+
+            // Fecha o menu mobile após clicar em um link
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Garante que a "home-page" seja exibida ao carregar o site
+            showPage('home-page');
+        });
+    </script>
+</body>
+</html>
